@@ -25,7 +25,7 @@ from pytest_homeassistant.common import async_fire_time_changed
 from custom_components.hon import maintenance
 from custom_components.hon.const import DOMAIN
 from custom_components.hon.diagnostics import async_get_config_entry_diagnostics
-from tests.conftest import entity_id, make_appliance
+from tests.conftest import entity_id, make_appliance, zone_entity_id
 from tests.wine_cellar_data import APPLIANCE, MAINTENANCE, FakeApi
 
 NOW = "2026-11-02T12:00:00+00:00"
@@ -157,7 +157,7 @@ async def test_missing_keys_create_nothing(
             assert not registry.async_get_entity_id(platform, DOMAIN, f"{mac}{key}")
     assert "Traceback" not in caplog.text
     # the regular wine cellar entities are still there
-    assert hass.states.get(entity_id(hass, "sensor", "tempSel")).state == "16.1"
+    assert hass.states.get(zone_entity_id(hass, "sensor", 1, "tempSel")).state == "16.1"
 
 
 async def test_maintenance_is_not_polled(
